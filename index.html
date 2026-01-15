@@ -3,345 +3,272 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Decode StudieZone – Premier Coaching Institute</title>
+    <title>Swan Agency | AI Digital Excellence</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        /* FIXED: Changed 'shadow' to 'box-shadow' so the animation works */
-        @keyframes custom-pulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        :root {
+            --cyan: #22d3ee;
+            --purple: #a855f7;
+            --dark: #050505;
         }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Sora', sans-serif;
+        }
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
         
-        .whatsapp-pulse {
-            animation: custom-pulse 2s infinite;
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.05), transparent 70%);
+            pointer-events: none;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Text Gradients */
+        .text-gradient-primary {
+            background: linear-gradient(to right, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: pulse-glow 8s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        /* WhatsApp Ripple */
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .ripple-effect::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid #22c55e;
+            animation: ripple 2s infinite cubic-bezier(0, 0, 0.2, 1);
+            z-index: -1;
         }
     </style>
 </head>
-<body class="bg-zinc-50 text-zinc-600 selection:bg-blue-100 selection:text-blue-700">
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-zinc-200/60">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" class="flex items-center gap-2 group">
-            <span class="iconify text-blue-600 text-2xl group-hover:scale-110 transition-transform duration-300" data-icon="lucide:graduation-cap"></span>
-            <span class="text-zinc-900 font-semibold tracking-tighter text-lg">Decode<span class="text-zinc-400">StudieZone</span></span>
-        </a>
+<body class="selection:bg-cyan-500/30 selection:text-cyan-200">
 
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-500">
-            <a href="#courses" class="hover:text-zinc-900 transition-colors">Courses</a>
-            <a href="#features" class="hover:text-zinc-900 transition-colors">Features</a>
-            <a href="#offers" class="hover:text-zinc-900 transition-colors">Offers</a>
-            <a href="#faculty" class="hover:text-zinc-900 transition-colors">Faculty</a>
-            <a href="#contact" class="px-4 py-2 bg-zinc-900 text-white rounded-full hover:bg-zinc-800 transition-transform hover:scale-105 active:scale-95">Contact</a>
-        </nav>
-
-        <button id="menu-btn" class="md:hidden text-zinc-900">
-            <span class="iconify text-2xl" data-icon="lucide:menu"></span>
-        </button>
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+        <div class="blob bg-purple-900/30 w-[500px] h-[500px] top-[-200px] left-[-100px] rounded-full"></div>
+        <div class="blob bg-cyan-900/20 w-[600px] h-[600px] bottom-[-200px] right-[-100px] rounded-full"></div>
     </div>
-</header>
 
-<div id="mobile-menu" class="fixed inset-0 bg-white z-[60] transform translate-x-full transition-transform duration-300 flex flex-col pt-24 px-6 gap-6 md:hidden">
-    <a href="#courses" class="text-2xl font-medium tracking-tight text-zinc-900 mobile-link">Courses</a>
-    <a href="#features" class="text-2xl font-medium tracking-tight text-zinc-900 mobile-link">Features</a>
-    <a href="#offers" class="text-2xl font-medium tracking-tight text-zinc-900 mobile-link">Offers</a>
-    <a href="#faculty" class="text-2xl font-medium tracking-tight text-zinc-900 mobile-link">Faculty</a>
-    <a href="#contact" class="text-2xl font-medium tracking-tight text-zinc-900 mobile-link">Contact</a>
-    <button id="close-menu" class="absolute top-5 right-6 text-zinc-500">
-        <span class="iconify text-3xl" data-icon="lucide:x"></span>
-    </button>
-</div>
-
-<section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
-    <div class="absolute inset-0 -z-10">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-blue-100/50 rounded-full blur-3xl opacity-60 mix-blend-multiply"></div>
-        <div class="absolute top-20 right-0 w-[800px] h-[400px] bg-indigo-100/50 rounded-full blur-3xl opacity-60 mix-blend-multiply"></div>
-    </div>
-    
-    <div class="max-w-4xl mx-auto px-6 text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-medium mb-6">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-            </span>
-            Admissions Open
+    <a href="https://wa.me/918920349873?text=Hi Swan Agency, I'm interested in building a website." target="_blank" class="fixed bottom-8 right-8 z-50 group">
+        <div class="relative w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 ripple-effect">
+            <span class="iconify text-white text-3xl" data-icon="ic:baseline-whatsapp"></span>
+            <div class="absolute right-full mr-4 bg-white text-black px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+                Chat with Swan AI
+            </div>
         </div>
-        <h1 class="text-5xl md:text-7xl font-semibold text-zinc-900 tracking-tighter leading-[1.1] mb-6">
-            Unlock your academic <br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">potential today.</span>
-        </h1>
-        <p class="text-lg md:text-xl text-zinc-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Comprehensive coaching for Class 1–12, NEET & JEE. Expert guidance to decode complex concepts into simple success steps.
-        </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 bg-zinc-900 text-white rounded-full font-medium hover:bg-zinc-800 transition-all hover:shadow-lg hover:shadow-zinc-900/20 active:scale-95 flex items-center justify-center gap-2">
-                Get Admission <span class="iconify" data-icon="lucide:arrow-right"></span>
+    </a>
+
+    <nav class="fixed top-0 w-full z-40 py-6 px-4 flex justify-center">
+        <div class="glass rounded-full px-6 py-3 flex items-center gap-8 shadow-2xl border-white/10">
+            <a href="#" class="font-heading font-bold text-lg tracking-tighter text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                SWAN
             </a>
-            <a href="#courses" class="w-full sm:w-auto px-8 py-3.5 bg-white text-zinc-900 border border-zinc-200 rounded-full font-medium hover:bg-zinc-50 transition-all active:scale-95">
-                View Courses
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#about" class="text-xs font-medium text-slate-400 hover:text-white transition-colors">About</a>
+                <a href="#services" class="text-xs font-medium text-slate-400 hover:text-white transition-colors">Services</a>
+                <a href="#portfolio" class="text-xs font-medium text-slate-400 hover:text-white transition-colors">Portfolio</a>
+            </div>
+            <a href="#contact" class="hidden md:flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium px-4 py-2 rounded-full border border-white/10 transition-all">
+                Launch
+                <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span>
             </a>
         </div>
-    </div>
-</section>
+    </nav>
 
-<section id="courses" class="py-24 bg-white border-y border-zinc-100">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="mb-16">
-            <h2 class="text-3xl md:text-4xl font-semibold text-zinc-900 tracking-tight mb-4">Academic Programs</h2>
-            <p class="text-zinc-500 text-lg">Complete educational support from primary years to collegiate entrance.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="group relative p-8 rounded-3xl bg-zinc-50 border border-zinc-100 hover:border-zinc-300 transition-all duration-300 hover:shadow-xl hover:shadow-zinc-900/5">
-                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform text-zinc-700">
-                    <span class="iconify text-2xl" data-icon="lucide:shapes"></span>
-                </div>
-                <h3 class="text-2xl font-semibold text-zinc-900 mb-3 tracking-tight">Foundation</h3>
-                <p class="text-zinc-600 mb-6 leading-relaxed">Class 1 to 10. Building strong fundamentals across all core subjects to ensure future success.</p>
-                <ul class="space-y-3">
-                    <li class="flex items-center gap-3 text-sm text-zinc-600"><span class="iconify text-zinc-500" data-icon="lucide:check-circle-2"></span>Maths & Science</li>
-                    <li class="flex items-center gap-3 text-sm text-zinc-600"><span class="iconify text-zinc-500" data-icon="lucide:check-circle-2"></span>English & Social Studies</li>
-                    <li class="flex items-center gap-3 text-sm text-zinc-600"><span class="iconify text-zinc-500" data-icon="lucide:check-circle-2"></span>Olympiad Prep</li>
-                </ul>
+    <section class="relative min-h-screen flex items-center justify-center px-4 pt-20">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-950/20 text-cyan-300 text-[10px] font-semibold uppercase tracking-wider mb-8">
+                <span class="iconify" data-icon="lucide:sparkles" data-width="12"></span>
+                Custom Domain Included
             </div>
-
-            <div class="group relative p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-all duration-300 hover:shadow-xl hover:shadow-blue-900/5">
-                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform text-blue-600">
-                    <span class="iconify text-2xl" data-icon="lucide:atom"></span>
-                </div>
-                <h3 class="text-2xl font-semibold text-slate-900 mb-3 tracking-tight">Science Stream</h3>
-                <p class="text-slate-600 mb-6 leading-relaxed">Class 11 & 12. Rigorous preparation for PCM/PCB, focusing on NEET & JEE fundamentals.</p>
-                <ul class="space-y-3">
-                    <li class="flex items-center gap-3 text-sm text-slate-600"><span class="iconify text-blue-500" data-icon="lucide:check-circle-2"></span>Physics & Chemistry</li>
-                    <li class="flex items-center gap-3 text-sm text-slate-600"><span class="iconify text-blue-500" data-icon="lucide:check-circle-2"></span>Mathematics / Biology</li>
-                    <li class="flex items-center gap-3 text-sm text-slate-600"><span class="iconify text-blue-500" data-icon="lucide:check-circle-2"></span>Competitive Mock Tests</li>
-                </ul>
-            </div>
-
-            <div class="group relative p-8 rounded-3xl bg-orange-50/50 border border-orange-100 hover:border-orange-200 transition-all duration-300 hover:shadow-xl hover:shadow-orange-900/5">
-                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform text-orange-600">
-                    <span class="iconify text-2xl" data-icon="lucide:trending-up"></span>
-                </div>
-                <h3 class="text-2xl font-semibold text-zinc-900 mb-3 tracking-tight">Commerce Stream</h3>
-                <p class="text-zinc-600 mb-6 leading-relaxed">Class 11 & 12. Master the financial world with expert guidance in core subjects.</p>
-                <ul class="space-y-3">
-                    <li class="flex items-center gap-3 text-sm text-zinc-600"><span class="iconify text-orange-500" data-icon="lucide:check-circle-2"></span>Accountancy & Economics</li>
-                    <li class="flex items-center gap-3 text-sm text-zinc-600"><span class="iconify text-orange-500" data-icon="lucide:check-circle-2"></span>Business Studies</li>
-                    <li class="flex items-center gap-3 text-sm text-zinc-600"><span class="iconify text-orange-500" data-icon="lucide:check-circle-2"></span>Applied Mathematics</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="features" class="py-24">
-    <div class="max-w-6xl mx-auto px-6">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-                <h2 class="text-3xl md:text-4xl font-semibold text-zinc-900 tracking-tight mb-6">Why choose Decode?</h2>
-                <p class="text-zinc-500 text-lg mb-10 leading-relaxed">We don't just teach chapters; we build the mindset required to crack examinations and understand concepts deeply.</p>
-                
-                <div class="grid sm:grid-cols-2 gap-y-8 gap-x-12">
-                    <div class="flex flex-col gap-2">
-                        <span class="iconify text-blue-600 text-xl" data-icon="lucide:brain-circuit"></span>
-                        <h4 class="font-medium text-zinc-900">Concept Building</h4>
-                        <p class="text-sm text-zinc-500">Foundation first approach.</p>
-                    </div>
-                    <div class="flex flex-col gap-2">
-                        <span class="iconify text-blue-600 text-xl" data-icon="lucide:book-open-check"></span>
-                        <h4 class="font-medium text-zinc-900">Question Banks</h4>
-                        <p class="text-sm text-zinc-500">Extensive practice sets.</p>
-                    </div>
-                    <div class="flex flex-col gap-2">
-                        <span class="iconify text-blue-600 text-xl" data-icon="lucide:bar-chart-3"></span>
-                        <h4 class="font-medium text-zinc-900">Sectional Tests</h4>
-                        <p class="text-sm text-zinc-500">Regular performance tracking.</p>
-                    </div>
-                    <div class="flex flex-col gap-2">
-                        <span class="iconify text-blue-600 text-xl" data-icon="lucide:user-check"></span>
-                        <h4 class="font-medium text-zinc-900">Mentorship</h4>
-                        <p class="text-sm text-zinc-500">1-on-1 guidance sessions.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="relative">
-                <div class="absolute inset-0 bg-gradient-to-tr from-blue-100 to-indigo-50 rounded-3xl transform rotate-3 scale-95 opacity-50"></div>
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Students studying" class="relative rounded-3xl shadow-2xl border border-white object-cover h-[500px] w-full">
-                
-                <div class="absolute bottom-8 -left-8 bg-white p-5 rounded-2xl shadow-xl border border-zinc-100 max-w-xs hidden md:block">
-                    <div class="flex items-center gap-3 mb-2">
-                        <div class="bg-green-100 text-green-600 p-2 rounded-lg">
-                            <span class="iconify" data-icon="lucide:trophy"></span>
-                        </div>
-                        <span class="font-semibold text-zinc-900">Top Results</span>
-                    </div>
-                    <p class="text-xs text-zinc-500">Consistent excellence in board exams and competitive entrance tests.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="offers" class="py-24 bg-zinc-900 text-white">
-    <div class="max-w-6xl mx-auto px-6">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Exclusive Benefits</h2>
-            <p class="text-zinc-400">Join now and take advantage of our early enrollment offers.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-zinc-800/50 border border-zinc-700 p-8 rounded-3xl hover:bg-zinc-800 transition-colors">
-                <div class="flex items-start justify-between mb-8">
-                    <div>
-                        <h3 class="text-xl font-medium mb-1">Study Buddy</h3>
-                        <p class="text-zinc-400 text-sm">Group Learning Incentive</p>
-                    </div>
-                    <span class="iconify text-3xl text-yellow-400" data-icon="lucide:users"></span>
-                </div>
-                <p class="text-zinc-300 leading-relaxed">Enroll with friends in a group and unlock cumulative fee discounts. The bigger the group, the bigger the savings.</p>
-            </div>
-
-            <div class="bg-zinc-800/50 border border-zinc-700 p-8 rounded-3xl hover:bg-zinc-800 transition-colors">
-                <div class="flex items-start justify-between mb-8">
-                    <div>
-                        <h3 class="text-xl font-medium mb-1">Refer to Favour</h3>
-                        <p class="text-zinc-400 text-sm">Community Rewards</p>
-                    </div>
-                    <span class="iconify text-3xl text-blue-400" data-icon="lucide:gift"></span>
-                </div>
-                <p class="text-zinc-300 leading-relaxed">Refer a friend to Decode StudieZone and receive instant discounts on your monthly tuition fees.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="faculty" class="py-24 bg-white">
-    <div class="max-w-xl mx-auto px-6 text-center">
-        <h2 class="text-3xl md:text-4xl font-semibold text-zinc-900 tracking-tight mb-12">Expert Faculty</h2>
-        
-        <div class="p-8 rounded-3xl bg-white border border-zinc-200 shadow-xl shadow-zinc-200/50">
-            <div class="relative w-32 h-32 mx-auto mb-6">
-                <div class="absolute inset-0 bg-blue-100 rounded-full animate-pulse"></div>
-                <img src="teacher.png" alt="Mr. Sohan Singh" class="relative w-full h-full object-cover rounded-full border-4 border-white shadow-md">
-                <div class="absolute bottom-0 right-0 bg-blue-600 text-white p-2 rounded-full border-4 border-white">
-                    <span class="iconify w-4 h-4" data-icon="lucide:award"></span>
-                </div>
-            </div>
-            <h3 class="text-2xl font-semibold text-zinc-900 mb-2">Mr. Sohan Singh</h3>
-            <p class="text-blue-600 font-medium text-sm uppercase tracking-wide mb-6">Senior Faculty</p>
-            <p class="text-zinc-500 leading-relaxed text-sm">
-                Dedicated educator specializing in Class 1–12, NEET & JEE preparation. Committed to simplifying complex topics and mentoring students towards academic excellence.
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tighter text-white mb-6 leading-[1.1]">
+                Intelligent Design.<br>
+                <span class="text-gradient-primary">Swan Precision.</span>
+            </h1>
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Premium websites, custom domains & AI WhatsApp automation engineered for the modern Indian business landscape.
             </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/918920349873" class="px-8 py-4 bg-white text-black rounded-full font-semibold text-sm transition-transform hover:scale-105 flex items-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    Build My Website
+                </a>
+                <a href="#portfolio" class="px-8 py-4 glass text-white rounded-full font-medium text-sm transition-colors hover:bg-white/10 flex items-center gap-2">
+                    View Work
+                    <span class="iconify" data-icon="lucide:arrow-down-right" data-width="16"></span>
+                </a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="contact" class="py-24 bg-zinc-50 border-t border-zinc-200">
-    <div class="max-w-6xl mx-auto px-6">
-        <div class="bg-white rounded-[2.5rem] p-4 md:p-8 shadow-sm border border-zinc-200 overflow-hidden">
-            <div class="grid md:grid-cols-2 gap-8 md:gap-12">
-                <div class="p-4 md:p-8 flex flex-col justify-center">
-                    <h2 class="text-3xl font-semibold text-zinc-900 tracking-tight mb-8">Visit Us</h2>
-                    
-                    <div class="space-y-8">
-                        <div class="flex items-start gap-5">
-                            <div class="w-12 h-12 rounded-full bg-zinc-50 border border-zinc-100 flex items-center justify-center shrink-0">
-                                <span class="iconify text-zinc-900 text-xl" data-icon="lucide:map-pin"></span>
-                            </div>
-                            <div>
-                                <h4 class="font-medium text-zinc-900 mb-1">Location</h4>
-                                <p class="text-zinc-500">Sonia Vihar, Delhi</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-5">
-                            <div class="w-12 h-12 rounded-full bg-zinc-50 border border-zinc-100 flex items-center justify-center shrink-0">
-                                <span class="iconify text-zinc-900 text-xl" data-icon="lucide:phone"></span>
-                            </div>
-                            <div>
-                                <h4 class="font-medium text-zinc-900 mb-1">Call Us</h4>
-                                <a href="tel:+919560292485" class="text-zinc-500 hover:text-blue-600 transition">+91 95602 92485</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-5">
-                            <div class="w-12 h-12 rounded-full bg-zinc-50 border border-zinc-100 flex items-center justify-center shrink-0">
-                                <span class="iconify text-zinc-900 text-xl" data-icon="lucide:mail"></span>
-                            </div>
-                            <div>
-                                <h4 class="font-medium text-zinc-900 mb-1">Email</h4>
-                                <a href="mailto:info@decodestudiezone.com" class="text-zinc-500 hover:text-blue-600 transition">info@decodestudiezone.com</a>
-                            </div>
-                        </div>
+    <section id="about" class="py-32 px-4 relative overflow-hidden border-t border-white/5">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cyan-400 text-[11px] font-medium uppercase tracking-[0.2em] mb-6">
+                        About Swan Agency
                     </div>
-                    
-                    <div class="mt-8">
-                         <a href="https://www.google.com/maps/search/Sonia+Vihar,+Delhi" target="_blank" class="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline">
-                            View larger map &rarr;
-                        </a>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-8 leading-tight">
+                        Where Sophisticated AI <br> 
+                        <span class="text-gradient-primary">Meets Real Growth.</span>
+                    </h2>
+                    <p class="text-lg text-slate-400 font-light leading-relaxed mb-6">
+                        Swan Agency is a modern AI digital agency helping businesses go online and automate operations. We bridge the gap between complex technology and your local brand.
+                    </p>
+                    <p class="text-slate-400 font-light leading-relaxed mb-8">
+                        Whether it's a fast website or a WhatsApp AI agent for your restaurant, cafe, or store, our goal is to simplify technology and turn it into real business growth — <span class="text-white font-medium">quickly, affordably, and reliably.</span>
+                    </p>
+                    <div class="flex items-start gap-4 p-4 rounded-2xl glass-card border-white/5">
+                        <div class="mt-1 w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                            <span class="iconify text-cyan-400" data-icon="lucide:check" data-width="12"></span>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium text-sm">Simplifying Digital for India</h4>
+                            <p class="text-slate-500 text-xs mt-1">We handle the tech, you handle the customers.</p>
+                        </div>
                     </div>
                 </div>
-
-                <div class="w-full h-[350px] md:h-full rounded-2xl overflow-hidden border border-zinc-200">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14002.585721832044!2d77.24718425!3d28.69748685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfcf01826620d%3A0x608e90d796726884!2sSonia%20Vihar%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1709230000000!5m2!1sen!2sin" 
-                        class="w-full h-full border-0" 
-     allowfullscreen 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                <div class="grid sm:grid-cols-2 gap-4 reveal delay-200">
+                    <div class="glass-card p-6 rounded-3xl border-white/5">
+                        <span class="iconify text-purple-400 mb-4" data-icon="lucide:zap" data-width="28"></span>
+                        <h3 class="text-white font-semibold mb-2 text-sm">Rapid Delivery</h3>
+                        <p class="text-slate-400 text-[11px] leading-relaxed">Your professional website live and optimized in under 7 days.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl border-white/5 mt-4 sm:mt-8">
+                        <span class="iconify text-cyan-400 mb-4" data-icon="lucide:bot" data-width="28"></span>
+                        <h3 class="text-white font-semibold mb-2 text-sm">WhatsApp AI</h3>
+                        <p class="text-slate-400 text-[11px] leading-relaxed">Automated booking & ordering systems that work 24/7.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl border-white/5">
+                        <span class="iconify text-blue-400 mb-4" data-icon="lucide:shield-check" data-width="28"></span>
+                        <h3 class="text-white font-semibold mb-2 text-sm">Total Reliability</h3>
+                        <p class="text-slate-400 text-[11px] leading-relaxed">100% Uptime with secure hosting and custom domain management.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl border-white/5 mt-4 sm:mt-8">
+                        <span class="iconify text-emerald-400 mb-4" data-icon="lucide:banknote" data-width="28"></span>
+                        <h3 class="text-white font-semibold mb-2 text-sm">Affordable Tech</h3>
+                        <p class="text-slate-400 text-[11px] leading-relaxed">Premium digital solutions priced for the Indian business owner.</p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<a href="https://wa.me/919560292485" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:scale-110 transition-transform duration-300 flex items-center justify-center whatsapp-pulse group" aria-label="Chat with us on WhatsApp">
-    <span class="iconify text-3xl" data-icon="ic:baseline-whatsapp"></span>
-    <span class="absolute right-full mr-3 bg-white text-zinc-800 text-xs font-medium px-3 py-1.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-        Chat with us
-    </span>
-</a>
+    <section id="services" class="py-24 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+            <div class="glass-card p-8 rounded-2xl reveal">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-6 border border-blue-500/20">
+                    <span class="iconify text-blue-400" data-icon="lucide:globe" data-width="24"></span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-3">Domain Setup</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Complete technical registration for .com, .in, or .ai domains with DNS management.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl reveal delay-100">
+                <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-6 border border-purple-500/20">
+                    <span class="iconify text-purple-400" data-icon="lucide:layout-template" data-width="24"></span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-3">AI Web Builder</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">SEO-optimized, mobile-first websites designed to capture leads and look stunning.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl reveal delay-200">
+                <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-6 border border-green-500/20">
+                    <span class="iconify text-green-400" data-icon="lucide:bot" data-width="24"></span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-3">WhatsApp Agents</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">AI that takes orders and answers FAQs directly on WhatsApp, saving you hours daily.</p>
+            </div>
+        </div>
+    </section>
 
-<script>
-    // Simple script to toggle mobile menu
-    const menuBtn = document.getElementById('menu-btn');
-    const closeBtn = document.getElementById('close-menu');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-
-    function toggleMenu() {
-        mobileMenu.classList.toggle('translate-x-full');
-        document.body.classList.toggle('overflow-hidden');
-    }
-
-    menuBtn.addEventListener('click', toggleMenu);
-    closeBtn.addEventListener('click', toggleMenu);
-    
-    // Close menu when a link is clicked
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', toggleMenu);
-    });
-</script>
-    <footer class="bg-zinc-900 text-zinc-400 py-6 mt-16">
-    <div class="max-w-6xl mx-auto px-6 text-center">
-        <p class="text-sm">
-            © 2026-2050 Decode StudieZone. All rights reserved.
-        </p>
-        <p class="text-sm mt-1">
-            Developed by <span class="text-white font-medium">Swan Agency</span>
-        </p>
-    </div>
+    <footer id="contact" class="pt-24 pb-8 px-4 border-t border-white/5 relative overflow-hidden">
+        <div class="max-w-xl mx-auto text-center reveal">
+            <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-8">
+                 <span class="iconify text-white" data-icon="lucide:send" data-width="28"></span>
+            </div>
+            <h2 class="text-3xl font-bold text-white mb-4">Ready to Launch?</h2>
+            <p class="text-slate-400 mb-8">Transform your business with Swan Agency today.</p>
+            <a href="mailto:swanteamoffical@gmail.com" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-bold text-sm hover:scale-105 transition-transform mb-16 shadow-xl">
+                <span class="iconify" data-icon="lucide:mail" data-width="18"></span>
+                swanteamoffical@gmail.com
+            </a>
+            <div class="text-[10px] uppercase tracking-widest text-slate-600 pt-8 border-t border-white/5">
+                © 2026-2030 Swan Agency India. Engineered for Excellence.
+            </div>
+        </div>
     </footer>
 
+    <script>
+        // Reveal on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
 </body>
 </html>
-
-
